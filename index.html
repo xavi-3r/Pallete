@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palette | Animated Science & Health Shorts</title>
+  <meta name="description" content="Freelance animated science and health YouTube Shorts, scriptwriting and video editing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e1726;
+      --bg-alt: #142036;
+      --card: #1b2942;
+      --text: #e8eef7;
+      --muted: #9fb0c8;
+      --accent: #ffcc33;   /* honey yellow */
+      --accent-2: #4fd1c5; /* lab teal */
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3 { font-family: "Fredoka", sans-serif; line-height: 1.15; }
+    a { color: var(--accent-2); }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    section { padding: 88px 0; }
+    section:nth-of-type(even) { background: var(--bg-alt); }
+    .section-title { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 12px; }
+    .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 44px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(14, 23, 38, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 26px; }
+    nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    nav ul a:hover { color: var(--text); }
+
+    /* Header */
+    header {
+      position: relative; overflow: hidden;
+      padding: 120px 0 110px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(79,209,197,0.18), transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(255,204,51,0.16), transparent 45%),
+        var(--bg);
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(79,209,197,0.12); color: var(--accent-2);
+      font-weight: 600; font-size: 0.85rem; letter-spacing: 0.04em; margin-bottom: 22px;
+    }
+    header h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); max-width: 860px; margin: 0 auto 20px; }
+    header h1 em { font-style: normal; color: var(--accent); }
+    header p { color: var(--muted); font-size: 1.15rem; max-width: 580px; margin: 0 auto 36px; }
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 999px;
+      font-weight: 600; text-decoration: none; transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #1a1a1a; }
+    .btn-ghost { border: 2px solid rgba(255,255,255,0.18); color: var(--text); margin-left: 10px; }
+    .float { position: absolute; font-size: 2.4rem; opacity: .5; animation: bob 6s ease-in-out infinite; }
+    .f1 { top: 18%; left: 8%; } .f2 { top: 65%; left: 12%; animation-delay: 1.5s; }
+    .f3 { top: 22%; right: 9%; animation-delay: .8s; } .f4 { top: 70%; right: 10%; animation-delay: 2.2s; }
+    @keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
+    .about-grid p { color: var(--muted); margin-bottom: 16px; }
+    .about-grid p strong { color: var(--text); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat { background: var(--card); border-radius: var(--radius); padding: 22px; }
+    .stat b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.6rem; color: var(--accent); }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Work */
+    .work-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .short { background: var(--card); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .video {
+      position: relative; aspect-ratio: 9 / 16; background: #0a1120;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video .placeholder { color: var(--muted); font-size: 0.85rem; padding: 20px; }
+    .video .placeholder .play {
+      width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 12px;
+      background: rgba(255,204,51,0.15); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .short-info { padding: 16px 18px 20px; }
+    .channel { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .channel.pips { color: var(--accent); }
+    .channel.odd { color: var(--accent-2); }
+    .short-info h3 { font-size: 1.1rem; margin: 6px 0 4px; }
+    .short-info p { color: var(--muted); font-size: 0.88rem; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service {
+      background: var(--card); border-radius: var(--radius); padding: 32px 28px;
+      border: 1px solid rgba(255,255,255,0.05); transition: border-color .2s;
+    }
+    .service:hover { border-color: rgba(255,204,51,0.4); }
+    .service.featured { border-color: rgba(255,204,51,0.5); }
+    .service .icon { font-size: 2rem; margin-bottom: 14px; }
+    .service h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .service p { color: var(--muted); margin-bottom: 18px; }
+    .service ul { list-style: none; }
+    .service li { padding: 6px 0 6px 26px; position: relative; font-size: 0.93rem; }
+    .service li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-2); font-weight: 700; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; background: var(--accent); color: #1a1a1a; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+
+    /* Contact */
+    #contact { text-align: center; }
+    #contact .section-sub { margin-left: auto; margin-right: auto; }
+    .contact-links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .contact-card {
+      background: var(--card); border-radius: var(--radius); padding: 24px 32px; min-width: 260px;
+      text-decoration: none; color: var(--text); transition: transform .15s;
+    }
+    .contact-card:hover { transform: translateY(-3px); }
+    .contact-card .label { color: var(--muted); font-size: 0.85rem; display: block; margin-bottom: 4px; }
+    .contact-card .value { font-weight: 600; font-size: 1.05rem; }
+
+    footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid, .about-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav ul { gap: 14px; } nav ul a { font-size: 0.85rem; }
+      .logo { font-size: 1.05rem; }
+      .btn-ghost { margin: 12px 0 0; }
+      .float { display: none; }
+      section { padding: 64px 0; }
+    }
+    @media (max-width: 420px) { .work-grid { grid-template-columns: 1fr; } nav ul li:first-child { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .float { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#top" class="logo">Palette<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= HEADER ================= -->
+  <header id="top">
+    <span class="float f1" aria-hidden="true">🐝</span>
+    <span class="float f2" aria-hidden="true">🧬</span>
+    <span class="float f3" aria-hidden="true">🪂</span>
+    <span class="float f4" aria-hidden="true">🔬</span>
+    <div class="container">
+      <span class="eyebrow">Animated Science &amp; Health YouTube Shorts</span>
+      <h1>Science made simple, <em>one Short at a time</em></h1>
+      <p>I turn fascinating science and health stories into punchy, animated vertical videos that people actually finish watching.</p>
+      <a href="#work" class="btn btn-primary">See my work</a>
+      <a href="#contact" class="btn btn-ghost">Hire me</a>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">About me</h2>
+        <p>I'm the creator behind <strong>Palette</strong>, a freelance studio that makes <strong>animated science and health YouTube Shorts</strong>. Strange biology, extreme human feats, weird corners of the planet: I find the story, write a script that hooks viewers in the first second, and animate it into a Short that's clear, accurate and fun to watch.</p>
+        <p>I run two channels of my own: <a href="https://www.youtube.com/channel/UCqMKBaOSIhHV4eI1ELZZulw" target="_blank" rel="noopener"><strong>Pip's Crew</strong></a>, which explores the natural world, and <a href="https://www.youtube.com/channel/UC1FY7MFBNx4-qk40zx4GfmQ" target="_blank" rel="noopener"><strong>Oddzone</strong></a>, which covers the strangest true stories out there. Everything I make for clients uses the same process I use for my own channels.</p>
+        <p>Need the whole thing done, or just one piece of it? I offer full production, <strong>scriptwriting only</strong> or <strong>editing only</strong>.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Channels of my own</span></div>
+        <div class="stat"><b>9:16</b><span>Built for Shorts, Reels &amp; TikTok</span></div>
+        <div class="stat"><b>Script</b><span>Hook-first, fact-checked writing</span></div>
+        <div class="stat"><b>Animate</b><span>Motion, captions &amp; sound</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="container">
+      <h2 class="section-title">Featured Shorts</h2>
+      <p class="section-sub">A few favourites from my two channels.</p>
+
+      <!--
+        HOW TO ADD YOUR VIDEOS:
+        Paste each YouTube Short link inside the quotes of data-video="".
+        Any of these formats work:
+          https://youtube.com/shorts/VIDEO_ID
+          https://www.youtube.com/watch?v=VIDEO_ID
+          https://youtu.be/VIDEO_ID
+        Leave it empty and a "coming soon" placeholder is shown instead.
+      -->
+      <div class="work-grid">
+
+        <article class="short">
+          <div class="video" data-video="https://www.youtube.com/shorts/OM9O1U1asUg" data-title="Honeybee drone mating"></div>
+          <div class="short-info">
+            <span class="channel pips">Pip's Crew</span>
+            <h3>Honeybee Drone Mating</h3>
+            <p>The short, dramatic life of a male honeybee, and why mating is his final act.</p>
+          </div>
+        </article>
+
+        <article class="short">
+          <div class="video" data-video="https://www.youtube.com/shorts/66tntRXrBe0" data-title="Parachute jump from the edge of space"></div>
+          <div class="short-info">
+            <span class="channel odd">Oddzone</span>
+            <h3>The Jump from the Edge of Space</h3>
+            <p>What happens to the human body when you skydive from the stratosphere?</p>
+          </div>
+        </article>
+
+        <article class="short">
+          <div class="video" data-video="https://www.youtube.com/shorts/n3IJSR61F80" data-title="The man who ate an airplane"></div>
+          <div class="short-info">
+            <span class="channel odd">Oddzone</span>
+            <h3>The Man Who Ate an Airplane</h3>
+            <p>Metal, glass and rubber: how one man's stomach handled an entire aircraft.</p>
+          </div>
+        </article>
+
+        <article class="short">
+          <div class="video" data-video="https://www.youtube.com/shorts/IEiLfUUhKRU" data-title="Chichijima"></div>
+          <div class="short-info">
+            <span class="channel odd">Oddzone</span>
+            <h3>Chichijima</h3>
+            <p>The remote Pacific island with a history stranger than fiction.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">Pick the full package, or bring me in for just the part you need.</p>
+      <div class="services-grid">
+
+        <div class="service featured">
+          <span class="tag">MOST POPULAR</span>
+          <div class="icon" aria-hidden="true">🎬</div>
+          <h3>Full Animated Short</h3>
+          <p>From idea to upload-ready video. You give me a topic, I deliver a finished Short.</p>
+          <ul>
+            <li>Topic research &amp; fact-checking</li>
+            <li>Hook-first script</li>
+            <li>Custom animation</li>
+            <li>Captions, music &amp; sound effects</li>
+            <li>Vertical 9:16 export</li>
+          </ul>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">✍️</div>
+          <h3>Script Only</h3>
+          <p>A tight, engaging script for your own Short, ready for voiceover and visuals.</p>
+          <ul>
+            <li>Research with sources</li>
+            <li>Scroll-stopping opening line</li>
+            <li>Paced for 30–60 seconds</li>
+            <li>Visual &amp; on-screen text notes</li>
+          </ul>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">✂️</div>
+          <h3>Editing Only</h3>
+          <p>Send me your footage or assets and I'll cut them into a polished Short.</p>
+          <ul>
+            <li>Tight pacing &amp; cuts</li>
+            <li>Animated captions</li>
+            <li>Music &amp; sound design</li>
+            <li>Platform-ready export</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's make something</h2>
+      <p class="section-sub">Got a topic you want explained, a script to write or footage to edit? Get in touch.</p>
+      <div class="contact-links">
+        <a class="contact-card" href="mailto:praisenwabueze20@gmail.com">
+          <span class="label">📧 Email</span>
+          <span class="value">praisenwabueze20@gmail.com</span>
+        </a>
+        <a class="contact-card" href="https://www.fiverr.com/@praise_nwabueze" target="_blank" rel="noopener">
+          <span class="label">🟢 Fiverr</span>
+          <span class="value">Order on Fiverr</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Palette. Science made simple, one Short at a time.</div>
+  </footer>
+
+  <script>
+    // Turn any pasted YouTube link into an embedded player (or a placeholder).
+    function getYouTubeId(url) {
+      const m = (url || "").match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+    document.querySelectorAll(".video").forEach(function (box) {
+      const id = getYouTubeId(box.dataset.video);
+      if (id) {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + id;
+        iframe.title = box.dataset.title || "YouTube Short";
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        box.appendChild(iframe);
+      } else {
+        box.innerHTML = '<div class="placeholder"><div class="play">▶</div>Video coming soon</div>';
+      }
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
